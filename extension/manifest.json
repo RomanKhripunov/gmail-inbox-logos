@@ -1,0 +1,28 @@
+{
+  "manifest_version": 3,
+  "name": "Gmail Inbox Logos",
+  "version": "1.0.0",
+  "short_name": "Inbox Logos",
+  "description": "See who wrote at a glance: company logos and colored letter avatars next to every email in your Gmail™ inbox.",
+  "permissions": ["storage"],
+  "host_permissions": [
+    "https://*.gstatic.com/faviconV2*",
+    "https://www.google.com/s2/favicons*"
+  ],
+  "background": {
+    "service_worker": "background.js"
+  },
+  "content_scripts": [
+    {
+      "matches": ["https://mail.google.com/*"],
+      "js": ["lib.js", "content.js"],
+      "css": ["styles.css"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}

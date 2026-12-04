@@ -1,0 +1,17 @@
+node_modules/
+dist/
+test-results/
+test-output/
+playwright-report/
+.DS_Store
+__MACOSX/
+
+# icon design drafts (local)
+design/
+
+# Claude Code local state (worktrees, personal settings)
+.claude/worktrees/
+.claude/settings.local.json
+
+# local AI assistant notes
+CLAUDE.md

@@ -1,0 +1,45 @@
+/*
+ * Sizes are also set inline by lib.js (applyBoxSize / createImage) so an
+ * avatar can never blow up to the logo's natural size if this stylesheet is
+ * missing. Keep 20px in sync with AVATAR_SIZE in lib.js.
+ */
+
+.gsi-avatar {
+  box-sizing: border-box;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  align-self: center;
+  flex: 0 0 20px;
+  width: 20px;
+  height: 20px;
+  min-width: 20px;
+  max-width: 20px;
+  max-height: 20px;
+  margin: 0 6px 0 0;
+  padding: 0;
+  border-radius: 50%;
+  overflow: hidden;
+  color: #fff;
+  font: 500 10px/1 "Google Sans", Roboto, Arial, sans-serif;
+  vertical-align: middle;
+  user-select: none;
+  pointer-events: none;
+}
+
+/* Logos are often dark on transparent: give them a light disc so they stay
+   visible in dark themes and on image backgrounds. */
+.gsi-avatar--image {
+  background-color: #fff;
+}
+
+.gsi-avatar__img {
+  display: block;
+  width: 100% !important;
+  height: 100% !important;
+  max-width: 100% !important;
+  max-height: 100% !important;
+  margin: 0;
+  object-fit: contain;
+  border-radius: 50%;
+}
