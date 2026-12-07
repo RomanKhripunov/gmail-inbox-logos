@@ -29,8 +29,8 @@ in every density (default, comfortable, compact) and in light and dark themes.
 | `extension/logo.js` | Logo lookup with fallbacks (domain → parent domain), size/type checks, memory + `chrome.storage.local` cache with TTL. |
 | `extension/background.js` | Service worker that downloads logos and returns them as `data:` URIs (Gmail's CSP blocks third-party images). |
 
-Logos come from Google's public favicon service (`t*.gstatic.com/faviconV2`,
-fallback `www.google.com/s2/favicons`). Only the **domain** of the sender is
+Logos come from Google's public favicon service (`t2.gstatic.com/faviconV2`).
+Only the **domain** of the sender is
 sent; nothing else leaves the browser. See [PRIVACY.md](PRIVACY.md).
 
 ## Development

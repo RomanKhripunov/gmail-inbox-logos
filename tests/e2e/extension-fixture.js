@@ -14,7 +14,7 @@ const LOGO_PNG = fs.readFileSync(path.resolve(here, "../../extension/icons/icon1
 
 function logoDomainFromUrl(url) {
   const u = new URL(url);
-  const target = u.searchParams.get("url") || u.searchParams.get("domain") || "";
+  const target = u.searchParams.get("url") || "";
   return target.replace(/^https?:\/\//, "").replace(/\/.*$/, "");
 }
 
@@ -30,7 +30,7 @@ export const test = base.extend({
 
     context.logoRequests = [];
     context.gmailOptions = {};
-    await context.route(/gstatic\.com\/faviconV2|google\.com\/s2\/favicons|logo\.clearbit\.com/, (route) => {
+    await context.route(/^https:\/\/t2\.gstatic\.com\/faviconV2/, (route) => {
       const domain = logoDomainFromUrl(route.request().url());
       context.logoRequests.push(domain);
       if (KNOWN_LOGO_DOMAINS.includes(domain)) {

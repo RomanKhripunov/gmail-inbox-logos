@@ -83,8 +83,27 @@ describe("resolveLogo", () => {
     const uri = await L.resolveLogo("mail.example.com", fetchImpl);
     expect(uri).toMatch(/^data:image\/png/);
     expect(urls.length).toBe(3);
-    expect(urls[0]).toContain("gstatic.com");
-    expect(urls[1]).toContain("google.com/s2/favicons");
+    expect(urls[0]).toContain("url=https://mail.example.com&");
+    expect(urls[1]).toContain("url=http://mail.example.com&");
+    expect(urls[2]).toContain("url=https://example.com&");
+  });
+
+  it("finds icons of old sites that only answer over http", async () => {
+    const fetchImpl = async (url) =>
+      url.includes("url=http://old.com&") ? response() : response({ status: 404 });
+    expect(await L.resolveLogo("old.com", fetchImpl)).toMatch(/^data:image\/png/);
+  });
+
+  it("only contacts the host allowed in the manifest, without cookies or redirects", async () => {
+    const { host_permissions } = require("../../extension/manifest.json");
+    expect(host_permissions).toEqual(["https://t2.gstatic.com/faviconV2*"]);
+    const fetchImpl = vi.fn(async () => response({ status: 404 }));
+    await L.resolveLogo("mail.example.com", fetchImpl);
+    expect(fetchImpl).toHaveBeenCalledTimes(4);
+    for (const [url, init] of fetchImpl.mock.calls) {
+      expect(url.startsWith("https://t2.gstatic.com/faviconV2?")).toBe(true);
+      expect(init).toMatchObject({ credentials: "omit", redirect: "error" });
+    }
   });
 
   it("returns null when nothing is found", async () => {

@@ -19,12 +19,16 @@
   const NEGATIVE_TTL_MS = 2 * 24 * 60 * 60 * 1000;
   const CACHE_PREFIX = "logo:";
 
+  // One host only, so the manifest needs a single narrow host permission. The
+  // request itself is always https; `scheme` is how Google looks the site up:
+  // some old sites have an icon only under http://.
+  const faviconUrl = (scheme, domain) =>
+    "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON" +
+    "&fallback_opts=TYPE,SIZE,URL&url=" + scheme + "://" + domain + "&size=" + LOGO_SIZE;
+
   const LOGO_SOURCES = [
-    (domain) =>
-      "https://t2.gstatic.com/faviconV2?client=SOCIAL&type=FAVICON" +
-      "&fallback_opts=TYPE,SIZE,URL&url=https://" + domain + "&size=" + LOGO_SIZE,
-    (domain) =>
-      "https://www.google.com/s2/favicons?domain=" + domain + "&sz=" + LOGO_SIZE,
+    (domain) => faviconUrl("https", domain),
+    (domain) => faviconUrl("http", domain),
   ];
 
   const SLD_SUFFIXES = new Set(["co", "com", "net", "org", "gov", "edu", "ac", "or", "ne", "go", "gv", "ltd", "plc"]);
@@ -64,7 +68,7 @@
     const timer = controller ? setTimeout(() => controller.abort(), FETCH_TIMEOUT_MS) : null;
     try {
       const res = await fetchImpl(url, {
-        redirect: "follow",
+        redirect: "error", // never pass the sender's domain on to another host
         credentials: "omit",
         signal: controller ? controller.signal : undefined,
       });

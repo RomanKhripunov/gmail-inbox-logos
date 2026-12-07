@@ -45,7 +45,7 @@ Gmail is a trademark of Google LLC. Gmail Inbox Logos is an independent project 
 
 - **Single purpose:** Display an avatar (sender logo or letter) next to each conversation in the Gmail inbox list so users can recognise senders at a glance.
 - **Permission justification — `storage`:** Caches downloaded sender logos per domain on the device so they are not downloaded again on every Gmail load.
-- **Permission justification — host `https://*.gstatic.com/faviconV2*`, `https://www.google.com/s2/favicons*`:** Downloads the website icon of the sender's domain from Google's favicon service. Gmail's Content-Security-Policy blocks these images on the page, so the service worker fetches them and passes them as data: URIs.
+- **Permission justification — host `https://t2.gstatic.com/faviconV2*`:** Downloads the website icon of the sender's domain from Google's favicon service. Gmail's Content-Security-Policy blocks these images on the page, so the service worker fetches them and passes them as data: URIs.
 - **Content script on `mail.google.com`:** Reads the sender address/name of inbox rows to draw the avatar.
 - **Remote code:** No, the extension does not use remote code.
 - **Data usage:** Collects "Personally identifiable information"? → **No** data is collected (nothing is transmitted to the developer). Sender domains are sent to Google's favicon service only to fetch icons; tick nothing for collection, and certify the three disclosures (no sale, no unrelated use, no creditworthiness).

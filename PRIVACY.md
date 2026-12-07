@@ -1,6 +1,6 @@
 # Privacy Policy — Gmail Inbox Logos
 
-_Last updated: 4 December 2026_
+_Last updated: 7 December 2026_
 
 Gmail Inbox Logos ("the extension") adds sender avatars to the Gmail web
 inbox list. It is designed to work with as little data as possible.
@@ -16,7 +16,7 @@ any other content.
 
 To show a company logo, the extension requests the website icon of the
 **sender's domain** (for example `github.com`, never the full address) from
-Google's public favicon service (`t*.gstatic.com` / `www.google.com/s2/favicons`).
+Google's public favicon service (`t2.gstatic.com/faviconV2`).
 These requests are made without cookies. No request is made for personal mail
 providers such as gmail.com or outlook.com.
 
